@@ -105,8 +105,8 @@
           </div>
           <div class="ide-body">
             <aside class="side" id="demoSide" data-i18n-aria="demo.sidebar" aria-label="方案列表">
-              <button type="button" class="row sys is-sel" data-view="system"><span class="ico" aria-hidden="true">⌘</span><span data-i18n="demo.system">系统</span></button>
-              <button type="button" class="row sys" data-view="default"><span class="ico" aria-hidden="true">◇</span><span data-i18n="demo.default">默认</span></button>
+              <button type="button" class="row sys is-sel" data-view="system"><span class="ico" aria-hidden="true">⌘</span><span data-i18n="demo.system">当前生效</span></button>
+              <button type="button" class="row sys" data-view="default"><span class="ico" aria-hidden="true">◇</span><span data-i18n="demo.default">基础内容</span></button>
               <p class="side-h mono" data-i18n="demo.local">本地配置</p>
               <div id="demoLocal"></div>
               <p class="side-h mono" data-i18n="demo.remote">远程配置</p>
@@ -139,9 +139,9 @@
         <article class="card reveal"><p class="flag mono">--profiles</p><h3 data-i18n="f1.t">多方案管理</h3><p data-i18n="f1.d">创建多套本地 hosts 方案，按需启用、停用、复制或删除；多个启用方案组合后一起写入。</p></article>
         <article class="card reveal"><p class="flag mono">--apply</p><h3 data-i18n="f2.t">系统级应用</h3><p data-i18n="f2.d">组合内容写入系统 /etc/hosts，写入后自动刷新 DNS 缓存，修改立即生效。</p></article>
         <article class="card reveal"><p class="flag mono">--remote &lt;url&gt;</p><h3 data-i18n="f3.t">远程方案</h3><p data-i18n="f3.d">从 http / https 地址拉取 hosts 保存为方案，可手动刷新，也可每小时、每 6 小时或每天自动刷新。</p></article>
-        <article class="card reveal"><p class="flag mono">--backup 30</p><h3 data-i18n="f4.t">自动备份</h3><p data-i18n="f4.d">每次写入前备份旧内容，保留最近 30 份，可从「文件」菜单在访达中查看。</p></article>
+        <article class="card reveal"><p class="flag mono">--backup 30</p><h3 data-i18n="f4.t">自动备份</h3><p data-i18n="f4.d">每次写入前备份旧内容，保留最近 30 份；在「历史版本」里对比差异，一键恢复。</p></article>
         <article class="card reveal"><p class="flag mono">--menubar</p><h3 data-i18n="f5.t">菜单栏快速切换</h3><p data-i18n="f5.d">状态栏图标列出全部方案，点一下即可启用或关闭，不必打开主窗口。</p></article>
-        <article class="card reveal"><p class="flag mono">--highlight</p><h3 data-i18n="f6.t">为 hosts 定制的编辑器</h3><p data-i18n="f6.d">注释、IP（含 IPv6）、主机名语法高亮，查找替换、⌘/ 批量注释，支持浅色和深色外观。</p></article>
+        <article class="card reveal"><p class="flag mono">--highlight</p><h3 data-i18n="f6.t">为 hosts 定制的编辑器</h3><p data-i18n="f6.d">语法高亮、行号、每行生效状态；实时标出无效 IP、误写端口和冲突域名；查找替换支持正则，⌘/ 批量注释。</p></article>
         <article class="card reveal"><p class="flag mono">--import / --export</p><h3 data-i18n="f7.t">导入与导出</h3><p data-i18n="f7.d">把本地 hosts 文件导入为方案，或把当前内容导出为文本文件。</p></article>
         <article class="card reveal"><p class="flag mono">--keep-original</p><h3 data-i18n="f8.t">保留原始内容</h3><p data-i18n="f8.d">只改写自己的管理块；写入前重新读取系统 hosts，不覆盖其他工具的修改。</p></article>
         <article class="card reveal"><p class="flag mono">--safe</p><h3 data-i18n="f9.t">防误操作</h3><p data-i18n="f9.d">有未保存的修改时窗口关闭按钮显示提示点，退出前二次确认。</p></article>
@@ -163,8 +163,8 @@
           <div class="panel-h mono">/etc/hosts</div>
           <pre class="snippet mono" id="howSnippet"></pre>
           <dl class="terms">
-            <div><dt class="mono" data-i18n="term.system.k">系统</dt><dd data-i18n="term.system.v">当前 /etc/hosts 的完整内容，可直接编辑并保存。</dd></div>
-            <div><dt class="mono" data-i18n="term.default.k">默认</dt><dd data-i18n="term.default.v">剥离 HostsEditor 管理块后的基础内容，只读查看。</dd></div>
+            <div><dt class="mono" data-i18n="term.system.k">当前生效</dt><dd data-i18n="term.system.v">/etc/hosts 的完整内容，只读，随系统文件实时更新。</dd></div>
+            <div><dt class="mono" data-i18n="term.default.k">基础内容</dt><dd data-i18n="term.default.v">不属于任何方案、始终生效的部分，可直接编辑。</dd></div>
             <div><dt class="mono" data-i18n="term.local.k">本地配置</dt><dd data-i18n="term.local.v">手动维护的方案，可编辑、启用、删除。</dd></div>
             <div><dt class="mono" data-i18n="term.remote.k">远程配置</dt><dd data-i18n="term.remote.v">从 URL 拉取的方案，支持刷新。</dd></div>
           </dl>
@@ -198,10 +198,10 @@
       <header class="sec-h reveal">
         <p class="eyebrow mono"><span class="ln">04</span><span class="c-kw">##</span> <span data-i18n="shot.k">screenshot</span></p>
         <h2 data-i18n="shot.title">应用里的样子</h2>
-        <p class="sub" data-i18n="shot.sub">左侧是方案列表，勾选即启用；右侧是带语法高亮的编辑器。</p>
+        <p class="sub" data-i18n="shot.sub">左侧打开开关即可启用方案；右侧编辑，点行号旁的圆点就能停用某一条。</p>
       </header>
       <figure class="shot reveal">
-        <img src="assets/screenshots/home.webp" srcset="assets/screenshots/home-800.webp 800w, assets/screenshots/home.webp 1600w" sizes="(max-width: 1120px) 94vw, 1040px" width="1600" height="1095" loading="lazy" decoding="async" alt="HostsEditor 主界面：左侧方案列表，右侧语法高亮的 hosts 编辑器" data-i18n-alt="shot.alt">
+        <img src="assets/screenshots/home.webp" srcset="assets/screenshots/home-800.webp 800w, assets/screenshots/home.webp 1600w" sizes="(max-width: 1120px) 94vw, 1040px" width="1600" height="1045" loading="lazy" decoding="async" alt="HostsEditor 主界面：左侧方案列表，右侧语法高亮的 hosts 编辑器" data-i18n-alt="shot.alt">
       </figure>
     </div>
   </section>
@@ -248,7 +248,7 @@
 <span class="c-fn">sudo</span> launchctl bootout system/cn.vanjay.HostsEditorHelper <span class="c-op">2&gt;/dev/null</span> <span class="c-op">||</span> <span class="c-kw">true</span></pre>
               <button type="button" class="copy mono" data-copy="sudo launchctl bootout system/cn.vanjay.HostsEditor.Helper 2>/dev/null || true&#10;sudo launchctl bootout system/cn.vanjay.HostsEditorHelper 2>/dev/null || true" data-i18n="copy">复制</button>
             </div>
-            <p data-i18n="q1.a2">确认 /Applications 与 ~/Applications 里只有一份 HostsEditor.app，重新打开应用，点一次「启用或修复后台帮助程序」，再触发一次系统 hosts 的读取或写入。</p>
+            <p data-i18n="q1.a2">确认 /Applications 与 ~/Applications 里只有一份 HostsEditor.app，重新打开应用，在「设置 › 后台程序」中点「修复」。2.0 起，如果系统记录已损坏，修复时会自动重建。</p>
           </details>
           <details>
             <summary data-i18n="q2.q">提示「需要允许后台程序」</summary>
