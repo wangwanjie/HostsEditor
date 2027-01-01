@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HostsEditor 隐私政策 · Privacy Policy</title>
+<meta name="description" content="HostsEditor 不收集任何数据，方案只保存在你的 Mac 上。">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="stylesheet" href="assets/site.css?v=2.0.0">
+<style>main.doc{max-width:760px;margin:0 auto;padding:120px 24px 80px;line-height:1.75}
+.doc h1{font-size:32px;margin:0 0 8px}.doc h2{font-size:20px;margin:36px 0 8px}.doc p,.doc li{color:var(--soft)}
+.doc .date{color:var(--soft)}.doc ul{padding-left:20px;list-style:disc}.doc nav{margin-bottom:28px;display:flex;gap:16px}.doc a{color:inherit;text-decoration:underline}
+.js .doc article{display:none}.js .doc article.on{display:block}</style>
+<script>
+  // 语言取自 ?lang=，其次为浏览器语言；禁用脚本时三种语言依次显示
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) { root.dataset.theme = "dark"; }
+  function show(lang) {
+    document.querySelectorAll(".doc article").forEach(function (a) { a.classList.toggle("on", a.id === lang); });
+    root.lang = lang;
+  }
+  addEventListener("DOMContentLoaded", function () {
+    var want = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+    show(/^zh/i.test(want) ? (/tw|hk|mo|hant/i.test(want) ? "zh-Hant" : "zh-Hans") : "en");
+    document.querySelectorAll("[data-to]").forEach(function (b) { b.onclick = function (e) { e.preventDefault(); show(b.dataset.to); }; });
+  });
+</script>
+</head>
+<body>
+<main class="doc">
+<nav><a href="./">HostsEditor</a><a href="?lang=zh-Hans" data-to="zh-Hans">简体</a><a href="?lang=zh-Hant" data-to="zh-Hant">繁體</a><a href="?lang=en" data-to="en">English</a></nav>
+<article lang="zh-Hans" id="zh-Hans"><h1>HostsEditor 隐私政策</h1><p class="date">生效日期：2027 年 1 月 1 日</p><h2>我们不收集任何数据</h2><p>HostsEditor 没有账户系统、服务端、广告或分析工具。开发者无法看到你的 hosts 内容、方案或使用情况。</p><h2>数据保存在哪里</h2><p>方案、设置和历史备份只保存在你的 Mac 上。启用的方案会写入系统文件 /etc/hosts。</p><h2>网络</h2><p>添加远程方案后，应用会从你填写的地址下载内容，仅在你手动刷新或开启定时刷新时进行。对方服务器会看到你的 IP 地址，适用其自身的隐私政策。域名查询使用 macOS 的系统解析，可能会向你设置的 DNS 服务器发出请求。从官网下载的版本还会连接 GitHub 检查更新，可在设置中改为手动；App Store 版没有这项请求。</p><h2>文件</h2><p>导入和导出只读写你主动选择的文件。</p><h2>儿童隐私</h2><p>HostsEditor 不收集任何人的个人信息，包括儿童。</p><h2>联系我们</h2><p>如有疑问，请在 <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a> 联系我们，或发邮件到 <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>。政策变更会更新在本页面。</p></article><article lang="zh-Hant" id="zh-Hant"><h1>HostsEditor 隱私權政策</h1><p class="date">生效日期：2027 年 1 月 1 日</p><h2>我們不收集任何資料</h2><p>HostsEditor 沒有帳戶系統、伺服器、廣告或分析工具。開發者無法看到你的 hosts 內容、方案或使用情況。</p><h2>資料儲存在哪裡</h2><p>方案、設定和歷史備份只儲存在你的 Mac 上。啟用的方案會寫入系統檔案 /etc/hosts。</p><h2>網路</h2><p>加入遠端方案後，App 會從你填寫的網址下載內容，僅在你手動重新整理或開啟定時重新整理時進行。對方伺服器會看到你的 IP 位址，適用其自身的隱私權政策。網域查詢使用 macOS 的系統解析，可能會向你設定的 DNS 伺服器發出請求。從官網下載的版本還會連線 GitHub 檢查更新，可在設定中改為手動；App Store 版沒有這項請求。</p><h2>檔案</h2><p>匯入和匯出只讀寫你主動選擇的檔案。</p><h2>兒童隱私</h2><p>HostsEditor 不收集任何人的個人資訊，包括兒童。</p><h2>聯絡我們</h2><p>如有疑問，請在 <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a> 與我們聯絡，或寄信到 <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>。政策變更會更新在本頁面。</p></article><article lang="en" id="en"><h1>HostsEditor Privacy Policy</h1><p class="date">Effective January 1, 2027</p><h2>We collect no data</h2><p>HostsEditor has no account system, server, ads or analytics. The developer cannot see your hosts content, profiles or usage.</p><h2>Where your data lives</h2><p>Profiles, settings and backups are stored only on your Mac. Profiles you turn on are written to the system file /etc/hosts.</p><h2>Network</h2><p>If you add a remote profile, the app downloads it from the address you entered, only when you refresh it or turn on scheduled refresh. That server sees your IP address, and its own privacy policy applies. Domain Lookup uses the macOS resolver, which may query the DNS servers you have set up. The version downloaded from our website also contacts GitHub to check for updates, which you can set to manual. The App Store version makes no such request.</p><h2>Files</h2><p>Import and export only touch files you choose.</p><h2>Children</h2><p>HostsEditor collects no personal information from anyone, including children.</p><h2>Contact</h2><p>Questions? Reach us on <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a> or email <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>. Changes to this policy are posted on this page.</p></article>
+</main>
+</body>
+</html>

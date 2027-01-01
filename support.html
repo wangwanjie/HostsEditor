@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HostsEditor 技术支持 · Support</title>
+<meta name="description" content="HostsEditor 常见问题与反馈方式。">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="stylesheet" href="assets/site.css?v=2.0.0">
+<style>main.doc{max-width:760px;margin:0 auto;padding:120px 24px 80px;line-height:1.75}
+.doc h1{font-size:32px;margin:0 0 8px}.doc h2{font-size:20px;margin:36px 0 8px}.doc p,.doc li{color:var(--soft)}
+.doc .date{color:var(--soft)}.doc ul{padding-left:20px;list-style:disc}.doc nav{margin-bottom:28px;display:flex;gap:16px}.doc a{color:inherit;text-decoration:underline}
+.js .doc article{display:none}.js .doc article.on{display:block}</style>
+<script>
+  // 语言取自 ?lang=，其次为浏览器语言；禁用脚本时三种语言依次显示
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) { root.dataset.theme = "dark"; }
+  function show(lang) {
+    document.querySelectorAll(".doc article").forEach(function (a) { a.classList.toggle("on", a.id === lang); });
+    root.lang = lang;
+  }
+  addEventListener("DOMContentLoaded", function () {
+    var want = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+    show(/^zh/i.test(want) ? (/tw|hk|mo|hant/i.test(want) ? "zh-Hant" : "zh-Hans") : "en");
+    document.querySelectorAll("[data-to]").forEach(function (b) { b.onclick = function (e) { e.preventDefault(); show(b.dataset.to); }; });
+  });
+</script>
+</head>
+<body>
+<main class="doc">
+<nav><a href="./">HostsEditor</a><a href="?lang=zh-Hans" data-to="zh-Hans">简体</a><a href="?lang=zh-Hant" data-to="zh-Hant">繁體</a><a href="?lang=en" data-to="en">English</a></nav>
+<article lang="zh-Hans" id="zh-Hans"><h1>HostsEditor 技术支持</h1><h2>怎么切换 hosts？</h2><p>点左上角 + 新建方案，写好记录后打开方案右侧的开关。HostsEditor 只替换自己写入的部分，其他内容原样保留。</p><h2>App Store 版为什么要在终端里运行命令？</h2><p>/etc/hosts 归管理员所有，App Store 应用不能自行取得管理员权限。应用会准备好完整内容并给出一条命令，你在终端中运行并输入密码后，应用会自动检测到变化并完成切换。命令只做三件事：复制准备好的文件到 /etc/hosts、清空 DNS 缓存、通知系统重新读取。</p><h2>终端提示想访问其他 App 的数据？</h2><p>准备好的内容保存在 HostsEditor 自己的文件夹里，终端需要读取它才能写入系统，请选择允许。</p><h2>改了 hosts 但域名没有变化？</h2><p>用“方案 › 域名查询”查看系统现在解析到哪里。浏览器可能有自己的缓存或使用了安全 DNS，可重启浏览器后再试。</p><h2>怎么恢复到之前的内容？</h2><p>打开“文件 › 历史版本”，选择一个备份并恢复。每次写入前都会自动备份，保留最近 30 份。</p><h2>仍有问题？</h2><p>请在 <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a> 描述现象和系统版本，或发邮件到 <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>。</p></article><article lang="zh-Hant" id="zh-Hant"><h1>HostsEditor 技術支援</h1><h2>怎麼切換 hosts？</h2><p>點左上角 + 新增方案，寫好記錄後打開方案右側的開關。HostsEditor 只取代自己寫入的部分，其他內容原樣保留。</p><h2>App Store 版為什麼要在終端機裡執行指令？</h2><p>/etc/hosts 歸管理員所有，App Store 上的 App 不能自行取得管理員權限。App 會準備好完整內容並提供一條指令，你在終端機中執行並輸入密碼後，App 會自動偵測到變化並完成切換。指令只做三件事：拷貝準備好的檔案到 /etc/hosts、清空 DNS 快取、通知系統重新讀取。</p><h2>終端機提示想取用其他 App 的資料？</h2><p>準備好的內容儲存在 HostsEditor 自己的檔案夾裡，終端機需要讀取它才能寫入系統，請選擇允許。</p><h2>改了 hosts 但網域沒有變化？</h2><p>用「方案 › 網域查詢」查看系統現在解析到哪裡。瀏覽器可能有自己的快取或使用了安全 DNS，可重新啟動瀏覽器後再試。</p><h2>怎麼還原到之前的內容？</h2><p>打開「檔案 › 歷史版本」，選擇一個備份並還原。每次寫入前都會自動備份，保留最近 30 份。</p><h2>仍有問題？</h2><p>請在 <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a> 描述現象和系統版本，或寄信到 <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>。</p></article><article lang="en" id="en"><h1>HostsEditor Support</h1><h2>How do I switch hosts?</h2><p>Click + to create a profile, add your entries, then turn on the switch next to it. HostsEditor replaces only the part it manages and leaves everything else as is.</p><h2>Why does the App Store version ask me to run a command in Terminal?</h2><p>/etc/hosts belongs to the administrator, and App Store apps can’t give themselves administrator access. The app prepares the full content and shows one command. Run it in Terminal and enter your password, and the app detects the change and finishes the switch. The command does three things: copies the prepared file to /etc/hosts, clears the DNS cache, and tells the system to reload.</p><h2>Terminal asks to access data from other apps</h2><p>The prepared content is stored in HostsEditor’s own folder. Terminal has to read it to write the system file, so choose Allow.</p><h2>I changed hosts but the domain still goes to the old address</h2><p>Use Domain Lookup in the Profile menu to see where the system resolves it now. Browsers can keep their own cache or use secure DNS, so restart the browser and try again.</p><h2>How do I go back to an earlier version?</h2><p>Open History from the File menu, pick a backup and restore it. A backup is made before every write, and the latest 30 are kept.</p><h2>Still stuck?</h2><p>Describe the problem and your macOS version on <a href="https://github.com/wangwanjie/HostsEditor/issues">GitHub Issues</a>, or email <a href="mailto:vanjay.dev@gmail.com">vanjay.dev@gmail.com</a>.</p></article>
+</main>
+</body>
+</html>
